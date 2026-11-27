@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Inatel – Exercícios</title>
+<style>
+:root{--az:#0063C1;--ac:#0A84FF;--bg:#000;--row:#1C1C1E;--bd:#38383A;--tx:#fff;--mut:#98989F;--ok:#30D158;--okbg:#0F2A18;--er:#FF6961;--erbg:#33130F}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#1a1a1c;color:var(--tx);display:flex;justify-content:center;align-items:center}
+.app{width:100%;max-width:400px;height:100dvh;max-height:820px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:500px){.app{border-radius:28px;box-shadow:0 0 0 1px #333,0 16px 48px rgba(0,0,0,.6)}}
+header{background:var(--az);height:56px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+header h1{font-size:1.05rem;font-weight:600}
+#back{position:absolute;left:4px;top:8px;background:none;border:0;color:#fff;font-size:2rem;line-height:1;width:44px;height:40px;cursor:pointer}
+main{flex:1;overflow-y:auto}
+nav{display:flex;background:#161618;border-top:1px solid var(--bd);flex:none}
+nav button{flex:1;background:none;border:0;padding:8px 0 6px;font:inherit;font-size:.66rem;color:var(--mut);cursor:pointer;min-height:56px}
+nav button.on{color:var(--ac)}
+nav b{display:block;font-size:1.25rem;font-weight:400;margin-bottom:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.search{margin:8px 12px;background:#2C2C2E;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:inherit;padding:11px 0}
+.search input::placeholder{color:var(--mut)}
+.dtabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.dtabs button{flex:none;background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:12px 16px;border-bottom:3px solid transparent;cursor:pointer;min-height:46px}
+.dtabs button.on{color:var(--ac);border-color:var(--ac)}
+.dn{padding:12px 16px 4px;color:var(--mut);font-size:.82rem}
+.empty{color:var(--ac);text-align:center;padding:28px 16px;font-size:1.05rem;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-top:12px}
+.sec{color:var(--mut);font-size:.85rem;padding:22px 16px 6px;text-transform:uppercase}
+.li{display:flex;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;text-align:left;padding:12px 16px;min-height:64px;cursor:pointer;gap:10px}
+.li:first-of-type{border-top:1px solid var(--bd)}
+.li>span:first-child{flex:1}
+.li small{display:block;color:var(--mut);font-size:.85rem;margin-top:2px}
+.li .ch{color:#636366;font-size:1.4rem;flex:none}
+.pill{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;background:#1C3A5E;color:var(--ac);flex:none}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pad{padding:16px}
+.q{font-size:1.1rem;font-weight:600;line-height:1.4;margin-bottom:14px}
+.opt{border:1px solid var(--bd);border-radius:10px;background:var(--row);margin-bottom:8px;min-height:54px;border-top:1px solid var(--bd)!important}
+.opt.sel{border:2px solid var(--ac)}
+.opt.right{border:2px solid var(--ok);background:var(--okbg)}
+.opt.wrong{border:2px solid var(--er);background:var(--erbg)}
+.opt:disabled{cursor:default}
+.lt{width:28px;height:28px;border-radius:50%;border:1px solid #636366;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;flex:none}
+.btn{display:block;width:100%;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px;min-height:48px}
+.btn.sec2{background:none;border:1.5px solid var(--ac);color:var(--ac)}
+.btn:disabled{background:#2C2C2E;color:#636366;cursor:not-allowed}
+.hint{color:var(--mut);font-size:.85rem;text-align:center;margin-top:8px}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.er{background:var(--erbg);color:var(--er)}
+.step{display:flex;gap:12px;background:var(--row);border-radius:10px;padding:12px;margin-bottom:8px}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--az);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:.9rem}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:5}
+.ov>div{background:#1C1C1E;width:100%;border-radius:18px 18px 0 0;padding:18px 16px 22px}
+textarea{width:100%;min-height:92px;margin-top:10px;background:#000;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;resize:none}
+textarea.bad{border:2px solid var(--er)}
+.err{color:var(--er);font-size:.85rem;margin-top:4px}
+.toast{position:absolute;left:16px;right:16px;bottom:72px;background:#3A3A3C;padding:12px 14px;border-radius:10px;z-index:9;animation:t .25s}
+@keyframes t{from{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+.user{display:flex;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.av{width:56px;height:56px;border-radius:50%;background:#636366;flex:none}
+.tt{padding:6px}
+.th,.tr{display:grid;grid-template-columns:54px repeat(6,1fr);gap:4px;margin-bottom:4px}
+.th span{text-align:center;color:var(--mut);font-size:.8rem}
+.hc{background:var(--az);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600}
+.tc{border:1px solid #636366;border-radius:6px;background:none;color:#fff;font:inherit;font-size:.68rem;font-weight:700;min-height:42px;padding:2px;cursor:pointer;line-height:1.2}
+.tc.e{border-color:#3a3a3c}
+.seg{display:flex;margin:10px 12px 0;background:#2C2C2E;border-radius:9px;padding:2px}
+.seg button{flex:1;background:none;border:0;color:var(--tx);font:inherit;font-weight:600;font-size:.9rem;padding:8px 2px;border-radius:7px;min-height:40px;cursor:pointer}
+.seg button.on{background:var(--ac)}
+.li>span.lt:first-child{flex:none}
+.opt>span:last-child{flex:1}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header><button id="back" aria-label="Voltar" hidden>‹</button><h1 id="title"></h1></header>
+  <main id="main"></main>
+  <nav id="nav">
+    <button data-tab="avisos"><b>✉</b>Avisos</button>
+    <button data-tab="horarios"><b>◷</b>Horários</button>
+    <button data-tab="notas"><b>▥</b>Notas</button>
+    <button data-tab="freq"><b>▣</b>Frequência</button>
+    <button data-tab="ex"><b>✎</b>Exercícios</button>
+    <button data-tab="menu"><b>☰</b>Menu</button>
+  </nav>
+  <div id="over"></div>
+</div>
+<script>
+/* Códigos vêm da tela Horários do app. Ajuste os nomes conforme o seu curso. */
+const DISC=[{c:'C04',n:'Algoritmos 3'},{c:'F01',n:'Física Newtoniana'},{c:'E07',n:'Circuitos Lógicos'},{c:'M03',n:'Cálculo'},{c:'S05',n:'Disciplina S05'},{c:'G04',n:'Disciplina G04'}];
+/* Grade da tela Horários: colunas Seg, Ter, Qua, Qui, Sex, Sáb */
+const HOR=[['07:00',['C04 B…','','F01 L12','F01 D','','']],['08:00',['S05 L1','','','','','G04 C']],['08:50',['','','','','','G04 C']],['10:00',[]],['10:50',[]],['13:30',['','','','F01 D','','']],['14:20',['','','','F01 D','','']],['15:30',['E07 C','','','','','']],['16:20',['E07 C','','','','','']],['17:30',['M03 D','','','M03 D','','']],['18:20',['M03 D','','','M03 D','','']],['19:30',['','C04 B','C04 B','S05 B','','']],['20:20',['','C04 B','C04 B','S05 B','','']]];
+const EX=[
+{id:5,d:'E07',t:'Simplificação booleana',lv:'Fácil',q:'Simplifique a expressão A·B + A·B’.',o:['A','B','A + B','1'],c:0,s:['Coloque A em evidência: A·(B + B’).','Pela lei do complemento, B + B’ = 1.','Então A·1 = A.','Resultado: A.']},
+{id:6,d:'E07',t:'Linhas da tabela-verdade',lv:'Médio',q:'Quantas linhas tem a tabela-verdade de uma função com 4 variáveis?',o:['8','12','16','32'],c:2,s:['Cada variável tem 2 valores possíveis (0 ou 1).','O total de combinações é 2ⁿ, com n = 4.','2⁴ = 16.','Resultado: 16 linhas.']},
+{id:7,d:'C04',t:'Percurso em-ordem na ABB',lv:'Fácil',q:'Inserindo 5, 3, 8, 1 e 4 (nessa ordem) em uma ABB vazia, qual é o percurso em-ordem?',o:['1 3 4 5 8','5 3 1 4 8','1 4 3 8 5','8 5 4 3 1'],c:0,s:['A raiz é 5. O 3 vai para a esquerda e o 8 para a direita.','O 1 vai à esquerda do 3 e o 4 à direita do 3.','Em-ordem visita: subárvore esquerda, raiz, subárvore direita.','Resultado: 1 3 4 5 8.']},
+{id:8,d:'C04',t:'Busca em largura (BFS)',lv:'Médio',q:'Um grafo tem as arestas A–B, A–C, B–D e C–D. Em uma BFS a partir de A, visitando vizinhos em ordem alfabética, qual é a ordem de visita?',o:['A B C D','A B D C','A C B D','A D B C'],c:0,s:['Comece com a fila [A] e visite A. Enfileire B e C.','Visite B. Enfileire D, que ainda não foi descoberto.','Visite C. O D já está na fila, então não entra de novo.','Visite D. Ordem final: A B C D.']},
+{id:11,d:'M03',t:"Derivada de (x²+1)⁴",lv:'Fácil',f:'Lista de exercícios, Cap. 2, questão 01.2',q:"Derive y = (x² + 1)⁴ em relação a x.",o:["4(x² + 1)³", "8x(x² + 1)³", "4x(x² + 1)³", "8(x² + 1)³"],c:1,s:["Use a regra da cadeia: seja u = x² + 1, então y = u⁴.", "Por fora: dy/du = 4u³. Por dentro: du/dx = 2x.", "Multiplique: 4u³ · 2x = 8x·u³.", "Volte para x: y’ = 8x(x² + 1)³."]},
+{id:12,d:'M03',t:"Derivada de 1/x²",lv:'Fácil',f:'Lista de exercícios, Cap. 2, questão 01.4',q:"Derive y = 1/x².",o:["2/x³", "−1/x³", "−2/x³", "−2x"],c:2,s:["Reescreva como potência: y = x⁻².", "Regra da potência: multiplique pelo expoente (−2) e subtraia 1 dele.", "y’ = −2·x⁻³.", "Resultado: y’ = −2/x³."]},
+{id:13,d:'M03',t:"Derivada de sen(5x)",lv:'Fácil',f:'Lista de exercícios, Cap. 2, questão 01.15',q:"Derive y = sen(5x).",o:["cos(5x)", "−5cos(5x)", "5sen(5x)", "5cos(5x)"],c:3,s:["Regra da cadeia: u = 5x e y = sen(u).", "dy/du = cos(u) e du/dx = 5.", "Multiplique os dois.", "Resultado: y’ = 5cos(5x)."]},
+{id:14,d:'M03',t:"Derivada de 2x⁻³",lv:'Fácil',f:'Lista de exercícios, Cap. 2, questão 08.a',q:"Calcule a primeira derivada de y = 2x⁻³.",o:["6x⁻⁴", "−6x⁻⁴", "−6x⁻²", "−2x⁻⁴"],c:1,s:["Regra da potência: multiplique pelo expoente e subtraia 1 dele.", "Coeficiente: 2·(−3) = −6.", "Novo expoente: −3 − 1 = −4.", "Resultado: y’ = −6x⁻⁴."]},
+{id:15,d:'M03',t:"Valor de f’(64)",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 02',q:"Sendo y = √x + ∛x, calcule f’(64).",o:["1/16", "1/48", "1/6", "1/12"],c:3,s:["Reescreva: y = x^(1/2) + x^(1/3).", "Derive: y’ = 1/(2√x) + 1/(3·x^(2/3)).", "Em x = 64: √64 = 8 e 64^(2/3) = 16, então 1/16 + 1/48.", "Some: 3/48 + 1/48 = 4/48 = 1/12."]},
+{id:16,d:'M03',t:"Partícula em repouso",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 03',q:"A posição de uma partícula é S(t) = t³ − 9t² + 15t + 10 (metros, com t em segundos). Em quais instantes ela está em repouso?",o:["t = 1 s e t = 5 s", "t = 3 s", "t = 0 s e t = 6 s", "t = 2 s e t = 4 s"],c:0,s:["Repouso significa velocidade zero: v(t) = S’(t) = 0.", "v(t) = 3t² − 18t + 15 = 3(t² − 6t + 5).", "Fatore: 3(t − 1)(t − 5) = 0.", "Resultado: t = 1 s e t = 5 s."]},
+{id:17,d:'M03',t:"Taxa de gotejamento",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 04',q:"Após t horas há 5t − √t litros em um recipiente. Qual é a taxa de gotejamento (litros por hora) quando t = 16 h?",o:["5", "41/8", "39/8", "19/4"],c:2,s:["A taxa é a derivada: V’(t) = 5 − 1/(2√t).", "Em t = 16: √16 = 4.", "V’(16) = 5 − 1/8.", "Resultado: 39/8 litros por hora."]},
+{id:18,d:'M03',t:"Soma f(0) + f’(0)",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 10.c',q:"Para f(x) = eˣ − tg(x), calcule f(0) + f’(0).",o:["0", "2", "−1", "1"],c:3,s:["f(0) = e⁰ − tg(0) = 1 − 0 = 1.", "Derive: f’(x) = eˣ − sec²(x).", "f’(0) = 1 − 1 = 0.", "Soma: 1 + 0 = 1."]},
+{id:19,d:'M03',t:"Derivada implícita",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 18.a',q:"Se x³ + y³ = a, determine dy/dx por derivação implícita.",o:["−x²/y²", "x²/y²", "−y²/x²", "−x/y"],c:0,s:["Derive os dois lados em x, lembrando que y depende de x: 3x² + 3y²·y’ = 0.", "Isole y’: 3y²·y’ = −3x².", "Divida por 3y².", "Resultado: y’ = −x²/y²."]},
+{id:20,d:'M03',t:"Coeficientes da parábola",lv:'Médio',f:'Lista de exercícios, Cap. 2, questão 31',q:"A reta tangente a y = ax² + bx no ponto (1, 5) tem coeficiente angular 8. Quais são a e b?",o:["a = 2 e b = 3", "a = 3 e b = 5", "a = 4 e b = 1", "a = 3 e b = 2"],c:3,s:["O ponto (1, 5) está na curva: a + b = 5.", "O coeficiente angular é y’(1) = 2a + b = 8.", "Subtraia as equações: a = 3.", "Então b = 5 − 3 = 2."]},
+{id:21,d:'M03',t:"Derivada de ln(x + √(x²+1))",lv:'Difícil',f:'Lista de exercícios, Cap. 2, questão 29.p',q:"Se y = ln(x + √(x² + 1)), qual é dy/dx, simplificado ao máximo?",o:["1/(x + √(x² + 1))", "x/√(x² + 1)", "1/(x² + 1)", "1/√(x² + 1)"],c:3,s:["A derivada de ln(u) é u’/u, com u = x + √(x² + 1).", "u’ = 1 + x/√(x² + 1) = (√(x² + 1) + x)/√(x² + 1).", "Divida por u: o fator (x + √(x² + 1)) se cancela.", "Resultado: y’ = 1/√(x² + 1)."]},
+{id:22,d:'M03',t:"Derivada de xˣ",lv:'Difícil',f:'Lista de exercícios, Cap. 2, questão 17.c',q:"Derive y = xˣ, com x > 0.",o:["x·xˣ⁻¹", "xˣ·ln(x)", "xˣ·(ln(x) + 1)", "xˣ/x"],c:2,s:["A base e o expoente variam, então use derivação logarítmica.", "Tome ln dos dois lados: ln(y) = x·ln(x).", "Derive: y’/y = ln(x) + 1.", "Multiplique por y: y’ = xˣ(ln(x) + 1)."]},
+{id:23,d:'M03',t:"Terceira derivada em x = 0",lv:'Difícil',f:'Lista de exercícios, Cap. 2, questão 09',q:"Para f(x) = e^(2x)·sen(x), calcule f’’’(0).",o:["4", "8", "11", "1"],c:2,s:["f’ = e^(2x)(2sen x + cos x).", "f’’ = e^(2x)(3sen x + 4cos x).", "f’’’ = e^(2x)(2sen x + 11cos x).", "Em x = 0: e⁰·(0 + 11) = 11."]},
+{id:24,d:'M03',t:"Reta tangente e normal",lv:'Difícil',f:'Lista de exercícios, Cap. 2, questão 21',q:"Para y = √x no ponto de abscissa x = 4, quais são as retas tangente e normal?",o:["Tangente: y = x/4 + 1; normal: y = −4x + 18", "Tangente: y = 4x − 14; normal: y = −x/4 + 3", "Tangente: y = x/4 + 1; normal: y = 4x − 14", "Tangente: y = −4x + 18; normal: y = x/4 + 1"],c:0,s:["Em x = 4, y = √4 = 2. O ponto é (4, 2).", "Inclinação da tangente: y’ = 1/(2√x) = 1/4, então y − 2 = (1/4)(x − 4), ou y = x/4 + 1.", "A normal é perpendicular, com inclinação −4: y − 2 = −4(x − 4).", "Normal: y = −4x + 18."]},
+{id:31,d:'F01',t:"Aceleração do corredor",lv:'Fácil',f:"Lista de exercícios, Cap. 1, questão 1.a",q:"Um corredor parte do repouso e percorre os 20 primeiros metros em 4,0 s, com aceleração constante. Qual é a aceleração?",o:["1,25 m/s²", "5,0 m/s²", "2,5 m/s²", "10 m/s²"],c:2,s:["Movimento uniformemente variado a partir do repouso: d = ½·a·t².", "Substitua: 20 = ½ · a · 4,0² = 8·a.", "Isole a: a = 20/8.", "Resultado: a = 2,5 m/s²."]},
+{id:32,d:'F01',t:"Velocidade após 2 s de queda",lv:'Fácil',f:"Lista de exercícios, Cap. 1, questão 11.a",q:"Um estudante joga uma bola verticalmente para baixo com 4,0 m/s (g = 10 m/s², sem resistência do ar). Qual é a velocidade após 2,0 s de queda?",o:["−24 m/s", "−20 m/s", "−14 m/s", "−44 m/s"],c:0,s:["Adote o sentido para cima como positivo: v₀ = −4,0 m/s e a = −10 m/s².", "Use v = v₀ + a·t.", "v = −4,0 + (−10)(2,0) = −24 m/s.", "O sinal negativo indica que a bola desce. O módulo é 24 m/s."]},
+{id:33,d:'F01',t:"Distância percorrida em 4 s",lv:'Fácil',f:"Lista de exercícios, Cap. 1, questão 11.b",q:"A mesma bola é lançada para baixo com 4,0 m/s (g = 10 m/s²). Qual é a distância percorrida depois de 4,0 s de queda?",o:["64 m", "80 m", "96 m", "120 m"],c:2,s:["Use d = v₀·t + ½·g·t², com v₀ = 4,0 m/s para baixo.", "Primeira parcela: 4,0 · 4,0 = 16 m.", "Segunda parcela: ½ · 10 · 4,0² = 80 m.", "Total: 16 + 80 = 96 m."]},
+{id:34,d:'F01',t:"Altura máxima da pedra",lv:'Fácil',f:"Lista de exercícios, Cap. 1, questão 13.b",q:"Uma pedra é lançada verticalmente para cima com 5 m/s (g = 10 m/s²). Qual é a altura máxima acima do ponto de lançamento?",o:["2,5 m", "0,5 m", "1,25 m", "5 m"],c:2,s:["No ponto mais alto, a velocidade é zero.", "Use v² = v₀² − 2·g·h.", "0 = 5² − 2·10·h, então 20·h = 25.", "Resultado: h = 1,25 m."]},
+{id:35,d:'F01',t:"Tempo total da corrida",lv:'Médio',f:"Lista de exercícios, Cap. 1, questão 1.c",q:"Um corredor de 100 m rasos acelera nos primeiros 20 m, em 4,0 s, e mantém a velocidade final até o fim. Qual é o tempo total da prova?",o:["10 s", "12 s", "14 s", "8 s"],c:1,s:["Velocidade no fim da aceleração: v = 2·d/t = 2·20/4,0 = 10 m/s.", "Restam 100 − 20 = 80 m em velocidade constante.", "Tempo nessa parte: 80/10 = 8 s.", "Total: 4 + 8 = 12 s."]},
+{id:36,d:'F01',t:"Ultrapassagem: tempo",lv:'Médio',f:"Lista de exercícios, Cap. 1, questão 3.a",q:"Um automóvel (2,5 m/s²) e um caminhão (1,25 m/s²) partem do repouso juntos. O automóvel ultrapassa o caminhão quando este já se deslocou 40,0 m. Quanto tempo leva a ultrapassagem?",o:["4 s", "8 s", "16 s", "6 s"],c:1,s:["Para o caminhão: d = ½·a·t².", "40 = ½ · 1,25 · t², então t² = 64.", "Logo t = 8 s.", "Nesse instante o automóvel percorreu ½·2,5·64 = 80 m, o dobro do caminhão."]},
+{id:37,d:'F01',t:"Velocidade do caminhão",lv:'Médio',f:"Lista de exercícios, Cap. 1, questão 4",q:"Um carro parte do repouso com 3,6 m/s² no instante em que um caminhão, em velocidade constante, o ultrapassa. O carro alcança o caminhão após percorrer 180 m. Qual é a velocidade do caminhão?",o:["9 m/s", "36 m/s", "18 m/s", "20 m/s"],c:2,s:["Tempo do carro: 180 = ½·3,6·t², então t² = 100 e t = 10 s.", "O caminhão percorre os mesmos 180 m nesses 10 s, em movimento uniforme.", "v = 180/10.", "Resultado: 18 m/s."]},
+{id:38,d:'F01',t:"Tempo até alcançar o infrator",lv:'Médio',f:"Lista de exercícios, Cap. 1, questão 10.a",q:"Um veículo a 126 km/h ultrapassa o limite. Uma viatura parte do repouso no instante em que ele passa e o alcança após percorrer 1225 m. Quanto tempo leva até o alcance?",o:["25 s", "35 s", "45 s", "49 s"],c:1,s:["Converta: 126 km/h = 35 m/s.", "O infrator está em movimento uniforme: d = v·t.", "1225 = 35·t.", "Resultado: t = 35 s."]},
+{id:39,d:'F01',t:"Saco de areia em queda",lv:'Médio',f:"Lista de exercícios, Cap. 1, questão 15.a",q:"Um balão desce a 18 km/h, em movimento uniforme. A 100 m do solo, um saco de areia é abandonado (g = 10 m/s², sem resistência do ar). Quanto tempo o saco leva para chegar ao solo?",o:["2 s", "5 s", "4 s", "3 s"],c:2,s:["Converta: 18 km/h = 5 m/s. O saco sai com 5 m/s para baixo, como o balão.", "Use d = v₀·t + ½·g·t²: 100 = 5t + 5t².", "Simplifique: t² + t − 20 = 0.", "Raízes: t = 4 s (a outra, −5 s, não serve)."]},
+{id:40,d:'F01',t:"Distância total do metrô",lv:'Difícil',f:"Lista de exercícios, Cap. 1, questão 2",q:"Um trem de metrô parte do repouso, acelera a 1,60 m/s² por 14,0 s, viaja em velocidade constante por 70 s e então freia a 3,50 m/s² até parar. Qual é a distância total percorrida?",o:["1568 m", "1796,5 m", "1725 m", "1868 m"],c:1,s:["Fase 1: v = 1,60·14,0 = 22,4 m/s e d₁ = ½·1,60·14,0² = 156,8 m.", "Fase 2 (velocidade constante): d₂ = 22,4 · 70 = 1568 m.", "Fase 3 (frenagem): d₃ = v²/(2a) = 22,4²/(2·3,50) ≈ 71,7 m.", "Total: 156,8 + 1568 + 71,7 ≈ 1796,5 m."]},
+{id:41,d:'F01',t:"Predador e presa",lv:'Difícil',f:"Lista de exercícios, Cap. 1, questão 5",q:"Um predador parte do repouso, atinge 15 m/s em 4 s e mantém essa velocidade por mais 10 s. A presa parte do repouso, atinge 12 m/s em 5 s e mantém essa velocidade. Qual é a distância inicial máxima entre eles para o predador ter sucesso em 14 s?",o:["30 m", "42 m", "50 m", "180 m"],c:1,s:["Predador: 4 s acelerando dão ½·15·4 = 30 m; depois 15·10 = 150 m. Total: 180 m.", "Presa: 5 s acelerando dão ½·12·5 = 30 m; depois 12·9 = 108 m. Total: 138 m.", "O predador alcança se: distância inicial + 138 ≤ 180.", "Resultado: distância inicial máxima = 42 m."]},
+{id:42,d:'F01',t:"Aceleração da viatura",lv:'Difícil',f:"Lista de exercícios, Cap. 1, questão 10.b",q:"Uma viatura parte do repouso, acelera até 180 km/h e mantém essa velocidade, alcançando um infrator (126 km/h, constante) após 1225 m e 35 s. Qual é a aceleração da viatura?",o:["1,43 m/s²", "2,38 m/s²", "2,50 m/s²", "3,57 m/s²"],c:1,s:["Velocidade máxima: 180 km/h = 50 m/s. Tempo total: 35 s.", "Seja t₁ o tempo acelerando: 1225 = ½·50·t₁ + 50·(35 − t₁).", "Simplifique: 1225 = 1750 − 25·t₁, então t₁ = 21 s.", "a = 50/21 ≈ 2,38 m/s²."]},
+{id:43,d:'F01',t:"Velocidade de lançamento",lv:'Difícil',f:"Lista de exercícios, Cap. 1, questão 13.a",q:"Uma pedra é lançada para cima de uma varanda. Na descida, ela atinge 25 m/s num ponto 30 m abaixo do ponto de lançamento (g = 10 m/s²). Qual foi a velocidade de lançamento?",o:["5 m/s", "10 m/s", "15 m/s", "25 m/s"],c:0,s:["Use a equação de Torricelli entre o lançamento e o ponto 30 m abaixo.", "v² = v₀² + 2·g·h, com h = 30 m para baixo.", "625 = v₀² + 2·10·30 = v₀² + 600.", "v₀² = 25, então v₀ = 5 m/s."]},
+{id:44,d:'F01',t:"Dois corpos, mesma chegada",lv:'Difícil',f:"Lista de exercícios, Cap. 1, questão 14.b",q:"Um corpo A é lançado para cima, de 60 m de altura, com 5 m/s. No mesmo instante, um corpo B é atirado para baixo, de 80 m acima de A. Os dois chegam ao solo juntos (g = 10 m/s²). Com que velocidade B foi atirado?",o:["−5 m/s", "−10 m/s", "−15 m/s", "−20 m/s"],c:2,s:["Para A (para cima positivo): −60 = 5t − 5t², então t² − t − 12 = 0 e t = 4 s.", "B parte de 140 m (60 + 80) e também chega em 4 s.", "−140 = v₀·4 − 5·4² = 4·v₀ − 80.", "4·v₀ = −60, então v₀ = −15 m/s (para baixo)."]}
+];
+const LC={'Fácil':'#30D158','Médio':'#FFD60A','Difícil':'#FF6961'};
+const S={sub:'',lv:'Todos',tab:'ex',scr:'list',disc:'C04',q:'',ex:null,sel:null,checked:false,done:{},sheet:false,err:false,txt:''};
+const $=s=>document.querySelector(s),L='ABCD',cur=()=>EX.find(e=>e.id===S.ex);
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;$('#app').append(d);setTimeout(()=>d.remove(),2600)};
+const listHTML=()=>{const l=EX.filter(e=>e.d===S.disc&&(S.lv==='Todos'||e.lv===S.lv)&&(e.t+e.q).toLowerCase().includes(S.q.toLowerCase()));
+ if(!l.length)return`<div class="empty">Não há Informações.</div>`;
+ return l.map(e=>`<button class="li" data-ex="${e.id}"><span>${e.t}<small style="color:${LC[e.lv]}">${e.lv}</small></span><span class="pill ${S.done[e.id]?'ok':''}">${S.done[e.id]?'Resolvido':'Novo'}</span><span class="ch">›</span></button>`).join('')};
+const MENU=[['Aproveitamento Escolar',[['Exercícios Resolvidos','Apresenta os exercícios resolvidos de cada disciplina','data-gx="keep"'],['Notas','Apresenta as Notas do Semestre','data-tab="notas"'],['Frequência','Apresenta a Frequência do Semestre','data-tab="freq"'],['Material Didático','Apresenta o Material de Aula Publicado pelo Docente'],['Plano de Ensino','Apresenta o Plano de Ensino das Disciplinas'],['Histórico Escolar','Apresenta o Histórico Escolar do Aluno'],['Coeficiente Acadêmico','Apresenta os Coeficientes de todos os Semestres.']]],
+['Atividades Complementares',[['Avaliações','Apresenta as Avaliações de A.C.'],['Frequência (A.C.)','Apresenta a Frequência do Semestre em A.C.'],['Atividades Eletivas','Apresenta as Atividades Eletivas do Aluno.'],['Atividades Obrigatórias','Apresenta as Atividades Obrigatórias do Semestre em A.C.']]],
+['Calendários e Horários',[['Calendário Acadêmico','Consulta ao Calendário Acadêmico do Semestre.'],['Eventos Inatel','Consulta aos Eventos Inatel do Semestre.'],['Provas','Consulta ao Calendário de Provas'],['Reposições','Consulta ao Calendário de Reposições de Aula'],['Horários de Aula','Consulta os Horários de Aula do Aluno no Semestre','data-tab="horarios"'],['Cronograma de Aula','Apresenta o calendário de aulas de turmas com cronograma'],['Horários Atendimento Monitores','Apresenta os Horários de Atendimento dos Monitores']]],
+['Tesouraria',[['Consulta Lançamentos Tesouraria','Apresenta Lançamentos de Tesouraria do Aluno no Semestre.']]],
+['Outras Opções',[['Consulta de Pedidos','Apresenta todos os Pedidos do Aluno no Semestre.'],['Avaliação de Docentes','Apresenta os Docentes a serem Avaliados no Semestre.'],['Pesquisa Institucional','Apresenta Pesquisa Institucional.'],['Central de Cópias','Gera uma Ordem de Serviço para a Central de Cópias.'],['Requerimentos','Apresenta os requerimentos on-line'],['Configurações','Apresenta as Configurações do Aplicativo.']]]];
+const row=(a,b,x)=>`<button class="li" ${x||''}><span>${a}${a==='Exercícios Resolvidos'?' <span class="pill" style="background:var(--ac);color:#fff">Novo</span>':''}<small>${b}</small></span><span class="ch">›</span></button>`;
+function view(){
+ if(S.tab==='avisos')return['Avisos',`<div class="search"><span>⌕</span><input id="qa" placeholder="Buscar" aria-label="Buscar aviso"></div>
+  <div id="av"><button class="li" data-gx="keep"><span style="color:var(--ac);font-size:.7rem">●</span><span><b>Nova função: Exercícios Resolvidos</b><small>Cada disciplina agora tem uma aba com exercícios resolvidos passo a passo. Toque para conhecer.</small><small>Hoje · Suporte Estudantil</small></span><span class="ch">›</span></button></div><div id="ave" class="empty" hidden>Não há Informações.</div>`];
+ if(S.tab==='horarios')return['Horários',`<div class="tt"><div class="th"><span>HORA</span>${['S','T','Q','Q','S','S'].map(x=>`<span>${x}</span>`).join('')}</div>`+HOR.map(([h,c])=>`<div class="tr"><span class="hc">${h}</span>${[0,1,2,3,4,5].map(i=>{const v=(c[i]||'');return v?`<button class="tc" data-gx="${v.slice(0,3)}" aria-label="${v}: ver exercícios">${v.split(' ').join('<br>')}</button>`:'<span class="tc e"></span>'}).join('')}</div>`).join('')+`</div><p class="hint" style="padding:10px 16px">Toque em uma aula para ver os exercícios da disciplina.</p>`];
+ if(S.tab==='notas')return['Notas',`<div class="sec">Disciplinas matriculadas</div>`+DISC.map(d=>`<button class="li" data-gx="${d.c}"><span>${d.c} · ${d.n}<small>NP1 –   NP2 –   Exercícios resolvidos: ${EX.filter(e=>e.d===d.c&&S.done[e.id]).length} de ${EX.filter(e=>e.d===d.c).length}</small></span><span class="ch">›</span></button>`).join('')];
+ if(S.tab==='menu')return['Menu',`<div class="sec">Aluno</div><div class="user"><div class="av"></div><div><div style="font-size:1.1rem">Marcos Souza</div><small style="color:var(--mut)">marcos@ges.inatel.br</small></div></div>
+${MENU.map(([h,it])=>`<div class="sec">${h}</div>`+it.map(([t,d,a])=>row(t,d,a===undefined?`data-sub="${t}"`:a)).join('')).join('')}`];
+ if(S.tab==='sub')return[S.sub,`<div class="empty">Não há Informações.</div>`];
+ if(S.tab==='freq')return['Frequência',`<div class="empty">Não há Informações.</div>`];
+ if(S.scr==='list'){const d=DISC.find(x=>x.c===S.disc);
+  return['Exercícios',`<div class="search"><span>⌕</span><input id="q" placeholder="Buscar" aria-label="Buscar exercício" value="${S.q}"></div>
+  <div class="dtabs" role="tablist">${DISC.map(x=>`<button role="tab" aria-selected="${x.c===S.disc}" class="${x.c===S.disc?'on':''}" data-d="${x.c}">${x.c}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Filtrar por nível">${['Todos','Fácil','Médio','Difícil'].map(l=>`<button class="${S.lv===l?'on':''}" data-lv="${l}" aria-pressed="${S.lv===l}">${l}</button>`).join('')}</div><div class="dn">${d.n}: exercícios resolvidos</div><div id="lst">${listHTML()}</div>`]}
+ const e=cur();
+ if(S.scr==='ex'){const c=S.checked;
+  return['Exercício',`<div class="pad"><span class="pill" style="color:${LC[e.lv]}">${e.d} · ${e.lv}</span>${e.f?`<small style="color:var(--mut);margin-left:8px">${e.f}</small>`:''}<p class="q" style="margin-top:12px">${e.q}</p>`+e.o.map((o,i)=>{let k=S.sel===i?'sel':'';if(c)k=i===e.c?'right':i===S.sel?'wrong':'';
+   return`<button class="li opt ${k}" data-opt="${i}" ${c?'disabled':''} aria-pressed="${S.sel===i}"><span class="lt">${L[i]}</span><span>${o}</span></button>`}).join('')+
+  (c?`<div class="fb ${S.sel===e.c?'ok':'er'}" role="status">${S.sel===e.c?'Resposta correta!':'Resposta incorreta. A correta é a alternativa '+L[e.c]+'.'}</div><button class="btn" data-sol>Ver resolução</button><button class="btn sec2" data-next>Próximo exercício</button>`
+  :`<button class="btn" data-check ${S.sel===null?'disabled':''}>Verificar resposta</button>${S.sel===null?'<p class="hint">Escolha uma alternativa para continuar.</p>':''}`)+`</div>`]}
+ return['Resolução',`<div class="pad"><p class="q">${e.q}</p>`+e.s.map((t,i)=>`<div class="step"><span class="n">${i+1}</span><div>${t}</div></div>`).join('')+`<button class="btn" data-help>Esta resolução ajudou</button><button class="btn sec2" data-ask>Enviar dúvida ao monitor</button></div>`]}
+function render(){
+ const[t,h]=view();$('#title').textContent=t;$('#main').innerHTML=h;$('#back').hidden=!((S.tab==='ex'&&S.scr!=='list')||S.tab==='sub');
+ document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.tab===(S.tab==='sub'?'menu':S.tab);b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ $('#over').innerHTML=S.sheet?`<div class="ov"><div role="dialog" aria-label="Enviar dúvida"><b>Qual é a sua dúvida?</b><p style="color:var(--mut);font-size:.9rem;margin-top:2px">O monitor responde em até 24 horas.</p><textarea id="ta" class="${S.err?'bad':''}" placeholder="Ex.: não entendi o passo 2">${S.txt}</textarea>${S.err?'<p class="err">Escreva pelo menos 10 caracteres para o monitor entender.</p>':''}<button class="btn" data-send>Enviar dúvida</button><button class="btn sec2" data-cancel>Cancelar</button></div></div>`:'';
+ if(S.sheet)$('#ta').focus();
+}
+document.addEventListener('input',e=>{if(e.target.id==='qa'){const ok='nova função exercícios resolvidos suporte estudantil'.includes(e.target.value.trim().toLowerCase());$('#av').hidden=!ok;$('#ave').hidden=ok}
+ if(e.target.id==='q'){S.q=e.target.value;$('#lst').innerHTML=listHTML()}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-lv],[data-gx],[data-tab],[data-sub],[data-d],[data-ex],[data-opt],[data-check],[data-sol],[data-next],[data-help],[data-ask],[data-send],[data-cancel],#back');if(!t)return;const d=t.dataset;
+ if(t.id==='back'){if(S.tab==='sub'){S.tab='menu';render();return}if(S.scr==='sol')S.scr='ex';else S.scr='list';render();return}
+ if(d.lv){S.lv=d.lv;render();return}
+ if(d.gx){S.tab='ex';S.scr='list';S.q='';if(d.gx!=='keep'&&DISC.some(x=>x.c===d.gx))S.disc=d.gx;render();return}
+ if(d.tab){S.tab=d.tab;if(d.tab==='ex'&&!['list'].includes(S.scr)&&!S.ex)S.scr='list';render();return}
+ if(d.sub){S.tab='sub';S.sub=d.sub;render();$('#main').scrollTop=0;return}
+ if(d.d){S.disc=d.d;S.q='';render();document.querySelector('.dtabs .on').scrollIntoView({inline:'center',block:'nearest'})}
+ if(d.ex){S.ex=+d.ex;S.sel=null;S.checked=false;S.scr='ex';render()}
+ if(d.opt!==undefined){S.sel=+d.opt;render()}
+ if(d.check!==undefined){S.checked=true;if(S.sel===cur().c)S.done[S.ex]=true;render()}
+ if(d.sol!==undefined){S.scr='sol';render()}
+ if(d.next!==undefined){const l=EX.filter(x=>x.d===S.disc&&(S.lv==='Todos'||x.lv===S.lv)),n=l[l.indexOf(cur())+1];if(n){S.ex=n.id;S.sel=null;S.checked=false;render();$('#main').scrollTop=0}else{toast('Você chegou ao fim desta disciplina.');S.scr='list';render()}}
+ if(d.help!==undefined)toast('Obrigado pelo retorno!');
+ if(d.ask!==undefined){S.sheet=true;S.err=false;S.txt='';render()}
+ if(d.cancel!==undefined){S.sheet=false;render()}
+ if(d.send!==undefined){const v=$('#ta').value.trim();S.txt=v;if(v.length<10){S.err=true}else{S.sheet=false;S.err=false;toast('Dúvida enviada. Resposta em até 24 horas.')}render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=false;render()}});
+render();
+</script>
+</body>
+</html>
